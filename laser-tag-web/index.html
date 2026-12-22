@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Laser Tag" />
+  <meta name="description" content="Laser Tag Web - لعبة ليزر تفاعلية جماعية من متصفح الجوال" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Laser Tag Web</title>
+</head>
+<body>
+  <section id="screen-home" class="screen active">
+    <div class="card">
+      <h1 class="logo">LASER<span>TAG</span><small>WEB</small></h1>
+      <p class="tagline">لعبة ليزر تفاعلية مباشرة من المتصفح</p>
+
+      <label class="field">
+        <span>اسم اللاعب</span>
+        <input id="input-name" type="text" maxlength="12" placeholder="لاعب" autocomplete="off" />
+      </label>
+
+      <div class="field">
+        <span>وضع اللعب</span>
+        <div class="mode-row">
+          <button type="button" id="mode-free" class="mode-btn active" data-mode="free">
+            تصدي حر<small>صوّب على الحركة أمام الكاميرا</small>
+          </button>
+          <button type="button" id="mode-training" class="mode-btn" data-mode="training">
+            تدريب<small>هدف متحرك للتجربة الفردية</small>
+          </button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>حساسية الكشف</span>
+        <select id="input-sensitivity">
+          <option value="high">عالية</option>
+          <option value="medium" selected>متوسطة</option>
+          <option value="low">منخفضة</option>
+        </select>
+      </label>
+
+      <div class="toggle-row">
+        <label class="switch"><input id="input-sound" type="checkbox" checked /><span>الصوت</span></label>
+        <label class="switch"><input id="input-vibrate" type="checkbox" checked /><span>الاهتزاز</span></label>
+      </div>
+
+      <button id="btn-play" class="btn-primary">ابدأ اللعب</button>
+      <p class="soon">الغرف الجماعية بكود دخول — قريبًا</p>
+      <p id="best-score" class="best"></p>
+    </div>
+  </section>
+
+  <section id="screen-game" class="screen">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="overlay"></canvas>
+    <div id="vignette"></div>
+
+    <div id="hud-top">
+      <div class="hp-wrap">
+        <span class="hud-label">HP</span>
+        <div class="hp-bar"><div id="hp-fill"></div></div>
+        <span id="hp-text">100</span>
+      </div>
+      <div id="timer">60</div>
+      <div class="score-wrap"><span class="hud-label">النقاط</span><span id="score">0</span></div>
+    </div>
+
+    <div id="crosshair">
+      <div class="ch-ring"></div>
+      <div class="ch-line ch-t"></div>
+      <div class="ch-line ch-b"></div>
+      <div class="ch-line ch-r"></div>
+      <div class="ch-line ch-l"></div>
+      <div class="ch-dot"></div>
+    </div>
+    <div id="lock-label">تم كشف هدف</div>
+
+    <div id="notifications"></div>
+    <div id="hit-marker">✕</div>
+
+    <div id="hud-bottom">
+      <div class="ammo-box">
+        <div><span id="ammo">8</span><small id="ammo-max">/8</small></div>
+        <button id="btn-reload" class="btn-small">إعادة تلقيم</button>
+      </div>
+      <button id="btn-shoot" aria-label="إطلاق"><span>إطلاق</span></button>
+      <div class="mode-box"><span id="hud-mode">تصدي حر</span></div>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen">
+    <div class="card">
+      <h2 id="end-title">انتهت الجولة</h2>
+      <p id="end-reason" class="tagline"></p>
+      <div class="stats">
+        <div class="stat"><b id="end-score">0</b><span>النقاط</span></div>
+        <div class="stat"><b id="end-hits">0</b><span>الإصابات</span></div>
+        <div class="stat"><b id="end-acc">0%</b><span>الدقة</span></div>
+      </div>
+      <p id="end-best" class="best"></p>
+      <button id="btn-again" class="btn-primary">جولة جديدة</button>
+      <button id="btn-home" class="btn-secondary">الرئيسية</button>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
